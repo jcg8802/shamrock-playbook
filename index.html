@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Shamrock — Deal Playbook</title>
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #112240;
+    --navy-light: #1a3557;
+    --gold: #c9a84c;
+    --gold-light: #e0c36a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --text: #e8edf3;
+    --text-dim: #a0aec0;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy-mid);
+    border-bottom: 2px solid var(--gold);
+    padding: 20px 24px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-badge {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  .header h1 span {
+    color: var(--gold);
+  }
+
+  .confidential-badge {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 3px 8px;
+    border-radius: 3px;
+    opacity: 0.8;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+  }
+
+  .tab {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 4px 4px 0 0;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text-dim);
+  }
+
+  .tab:hover {
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  .tab.active {
+    background: var(--gold-dim);
+    border-color: var(--border);
+    border-bottom-color: transparent;
+    color: var(--gold);
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-title {
+    font-size: 26px;
+    font-weight: normal;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .section-subtitle {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title .step-num {
+    background: var(--gold);
+    color: var(--navy);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* QUOTE / SCRIPT BLOCKS */
+  .script-block {
+    background: var(--navy-light);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+  }
+
+  .script-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* OBJECTION CARDS */
+  .objection-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .objection-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .objection-header {
+    background: rgba(201,168,76,0.1);
+    padding: 10px 16px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .objection-header::before {
+    content: '"';
+    color: var(--gold);
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .objection-body {
+    padding: 14px 16px;
+  }
+
+  .objection-tag {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .objection-body .script-block {
+    margin-top: 10px;
+  }
+
+  /* GOLDEN FRAME */
+  .golden-frame {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 28px 32px;
+    text-align: center;
+    margin: 32px 0;
+  }
+
+  .golden-frame .label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .golden-frame .quote {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .golden-frame .quote span {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  /* FLOW STEPS */
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .flow-step {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 14px;
+    z-index: 1;
+  }
+
+  .flow-step:last-child::after { display: none; }
+
+  .flow-step .num {
+    font-family: 'Arial', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.4;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .flow-step .name {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .flow-step .desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* LOI STYLES */
+  .loi-doc {
+    background: #fafafa;
+    color: #1a1a1a;
+    border-radius: 8px;
+    padding: 48px;
+    font-family: 'Georgia', serif;
+    line-height: 1.8;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .loi-doc .loi-header {
+    text-align: center;
+    margin-bottom: 32px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 20px;
+  }
+
+  .loi-doc .loi-title {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+  }
+
+  .loi-doc .loi-confidential {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c0392b;
+    font-weight: bold;
+    border: 1px solid #c0392b;
+    display: inline-block;
+    padding: 2px 10px;
+    margin-top: 6px;
+  }
+
+  .loi-doc .loi-meta {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 28px;
+  }
+
+  .loi-doc .loi-meta p { margin-bottom: 4px; }
+
+  .loi-doc .loi-meta strong { color: #1a1a1a; }
+
+  .loi-doc h3 {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 6px;
+    margin: 24px 0 14px;
+  }
+
+  .loi-doc .term-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    align-items: flex-start;
+  }
+
+  .loi-doc .term-label {
+    font-weight: bold;
+    color: #1a1a1a;
+    min-width: 180px;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .loi-doc .term-value {
+    color: #333;
+    flex: 1;
+  }
+
+  .loi-doc .loi-note {
+    background: #f0f4f8;
+    border-left: 3px solid #2c5282;
+    padding: 12px 16px;
+    margin: 20px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+  }
+
+  .loi-doc .sig-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .loi-doc .sig-line {
+    border-top: 1px solid #1a1a1a;
+    padding-top: 8px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  .loi-doc .sig-name {
+    font-weight: bold;
+    color: #1a1a1a;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .print-btn {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .print-btn:hover {
+    background: var(--gold-light);
+  }
+
+  /* MATH TAB */
+  .scenarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .scenario-card {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .scenario-card.bad {
+    border: 2px solid rgba(231,76,60,0.5);
+  }
+
+  .scenario-card.good {
+    border: 2px solid rgba(201,168,76,0.7);
+  }
+
+  .scenario-header {
+    padding: 16px 20px;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .scenario-card.bad .scenario-header {
+    background: rgba(231,76,60,0.15);
+  }
+
+  .scenario-card.good .scenario-header {
+    background: rgba(201,168,76,0.15);
+  }
+
+  .scenario-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .scenario-card.bad .scenario-label { color: var(--red); }
+  .scenario-card.good .scenario-label { color: var(--gold); }
+
+  .scenario-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .scenario-date {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .scenario-body {
+    background: var(--navy-mid);
+    padding: 18px 20px;
+  }
+
+  .math-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 7px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    gap: 10px;
+  }
+
+  .math-row:last-child { border-bottom: none; }
+
+  .math-label { color: var(--text-dim); flex: 1; }
+
+  .math-value {
+    font-family: 'Arial', sans-serif;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .math-value.minus { color: var(--red); }
+  .math-value.neutral { color: var(--text); }
+  .math-value.plus { color: var(--green); }
+
+  .math-total {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .scenario-card.bad .math-total {
+    background: rgba(231,76,60,0.12);
+    border: 1px solid rgba(231,76,60,0.3);
+  }
+
+  .scenario-card.good .math-total {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .math-total-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .math-total-value {
+    font-family: 'Arial', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+
+  .scenario-card.bad .math-total-value { color: var(--red); }
+  .scenario-card.good .math-total-value { color: var(--gold); }
+
+  /* RISKS / BONUSES */
+  .scenario-extras {
+    padding: 14px 20px;
+    background: var(--navy-light);
+  }
+
+  .extra-item {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .extra-item .icon { flex-shrink: 0; }
+
+  .scenario-card.bad .extra-item { color: rgba(231,76,60,0.85); }
+  .scenario-card.good .extra-item { color: rgba(46,204,113,0.9); }
+
+  /* BOTTOM LINE */
+  .bottom-line {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 28px 32px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .bottom-line .bl-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .bottom-line .bl-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .bottom-line .bl-text .highlight {
+    color: var(--gold);
+    font-weight: bold;
+  }
+
+  .bottom-line .bl-text .danger {
+    color: var(--red);
+    font-weight: bold;
+  }
+
+  /* COMPARISON TIMELINE */
+  .timeline-bar {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    margin: 20px 0;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* UTILS */
+  p { line-height: 1.7; margin-bottom: 12px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { line-height: 1.8; }
+
+  .text-gold { color: var(--gold); }
+  .text-dim { color: var(--text-dim); font-family: 'Arial', sans-serif; font-size: 13px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    .scenarios { grid-template-columns: 1fr; }
+    .loi-doc { padding: 24px 20px; }
+    .loi-doc .term-row { flex-direction: column; }
+    .loi-doc .term-label { min-width: unset; }
+    .loi-doc .sig-block { grid-template-columns: 1fr; gap: 24px; }
+    .tabs { flex-wrap: wrap; }
+    .header h1 { font-size: 18px; }
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    .header, .tabs { display: none; }
+    #tab-structure { display: block !important; }
+    .loi-doc { box-shadow: none; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="project-badge">🍀 Project Shamrock</div>
+    </div>
+    <h1>Roxy's Pub — <span>Deal Playbook</span></h1>
+    <div class="confidential-badge">⚠ Confidential</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('approach', this)">📋 The Approach</button>
+    <button class="tab" onclick="showTab('structure', this)">📄 The Structure</button>
+    <button class="tab" onclick="showTab('math', this)">📊 The Math</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TAB 1: THE APPROACH -->
+  <div id="tab-approach" class="tab-content active">
+    <div class="section-title">The Approach — Conversation Playbook</div>
+
+    <!-- OPENING MOVE -->
+    <div class="card">
+      <div class="card-title">Opening Move — Setting Up the Meeting</div>
+      <p style="color:var(--text-dim); font-family:Arial,sans-serif; font-size:14px; margin-bottom:16px;">
+        Lead with empathy. Not a pitch. John knows you. He needs to feel like you're reaching out as a friend who heard something, not a buyer circling.
+      </p>
+      <div class="section-subtitle">Text / Call Script</div>
+      <div class="script-block">
+        "Hey John — I heard about the situation with the bar. Not calling about anything weird, just wanted to connect. You around this week for a coffee? I may have something worth talking through."
+      </div>
+      <div class="section-subtitle" style="margin-top: 16px;">If he asks what it's about:</div>
+      <div class="script-block">
+        "Nothing dramatic. I've been looking at Clematis and I know how much you've put into that place. Just want to have an honest conversation. No pressure, no lawyers — just us."
+      </div>
+      <p class="text-dim" style="margin-top: 12px;">
+        ⚠ Do NOT mention the auction, the judgment, or any numbers on first contact. Let him open that door.
+      </p>
+    </div>
+
+    <!-- MEETING FLOW -->
+    <div class="card">
+      <div class="card-title">The Meeting Flow — 4 Stages</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="num">1</span>
+          <div class="name">Rapport</div>
+          <div class="desc">~10 min<br>Old friends</div>
+        </div>
+        <div class="flow-step">
+          <span class="num">2</span>
+          <div class="name">Empathy</div>
+          <div class="desc">~15 min<br>Let him talk</div>
+        </div>
+        <div class="flow-step">
+          <span class="num">3</span>
+          <div class="name">Pivot</div>
+          <div class="desc">~10 min<br>The reality</div>
+        </div>
+        <div class="flow-step">
+          <span class="num">4</span>
+          <div class="name">Offer</div>
+          <div class="desc">~15 min<br>The deal</div>
+        </div>
+      </div>
+
+      <!-- Stage 1 -->
+      <div class="card-title" style="margin-top:20px;">
+        <span class="step-num">1</span> Stage 1 — Rapport (First ~10 minutes)
+      </div>
+      <p class="text-dim">Reconnect as friends. Don't rush. Ask about his family, the staff, what's been going on. He needs to feel like you're there for him, not for the deal.</p>
+      <div class="script-block">
+        "Man, it's been too long. How's [name / family / mutual contact]? What's the vibe been like on Clematis lately? I always loved what you did with that place."
+      </div>
+      <p class="text-dim" style="margin-top:8px;">Let him talk. Listen. React genuinely. The rapport stage is not wasted time — it's the foundation.</p>
+
+      <!-- Stage 2 -->
+      <div class="card-title" style="margin-top:20px;">
+        <span class="step-num">2</span> Stage 2 — Empathy (The Next 15 Minutes)
+      </div>
+      <p class="text-dim">Let him vent. The lawsuit, the judgment, the stress — he needs to say it out loud. Your job is to validate, not solve. Yet.</p>
+      <div class="script-block">
+        "I heard there's been some legal stuff going on with the bar. That's gotta be brutal — especially after everything you built there. What actually happened?"
+      </div>
+      <div class="script-block" style="margin-top:10px;">
+        "Man, that's a lot to carry. And the auction thing — I can't imagine what that feels like. You put years into that place."
+      </div>
+      <p class="text-dim" style="margin-top:8px;">
+        ✅ Validate his feelings. ✅ Ask questions. ❌ Do NOT offer solutions yet. Let him arrive at the problem himself.
+      </p>
+
+      <!-- Stage 3 -->
+      <div class="card-title" style="margin-top:20px;">
+        <span class="step-num">3</span> Stage 3 — The Pivot (The Reality Check)
+      </div>
+      <p class="text-dim">Gentle but honest. Help him see what the auction actually means. You're not attacking — you're clarifying. Use the math (Tab 3) if he's receptive.</p>
+      <div class="script-block">
+        "Look, I don't want to be the guy who says this, but — have you actually looked at what happens at the auction? Like what you'd actually walk away with after the judgment gets paid, the fees, the premium… it may not be what you're thinking."
+      </div>
+      <div class="script-block" style="margin-top:10px;">
+        "The 4COP license is the real issue. At a public auction, there's no guarantee that transfers. A buyer might win the building and not be able to operate. That's actually your leverage — and you might not know it."
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="card-title" style="margin-top:20px;">
+        <span class="step-num">4</span> Stage 4 — The Offer
+      </div>
+      <p class="text-dim">Present it simply. Lead with his outcome, not your structure. He doesn't care about entity names — he cares about what he walks away with.</p>
+      <div class="script-block">
+        "Here's what I'm thinking, and tell me if this is completely off base. I pay the judgment directly — that's gone, that's the creditor's problem, not yours anymore. You walk away with $250,000 guaranteed, in your pocket, before June 2. And if you want to stay involved for 90 days during the transition, there's another $60K in that for you. No auction, no public record, no court drama. You close a chapter on your terms."
+      </div>
+      <div class="script-block" style="margin-top:10px;">
+        "I'm not trying to lowball you. I'm trying to be the person who actually gets this done before the clock runs out. And I'd rather you walk away with real money than watch the sheriff hand the keys to a stranger."
+      </div>
+    </div>
+
+    <!-- OBJECTION HANDLING -->
+    <div class="card">
+      <div class="card-title">Objection Handling</div>
+
+      <div class="objection-grid">
+
+        <div class="objection-card">
+          <div class="objection-header">I'm not ready to sell</div>
+          <div class="objection-body">
+            <span class="objection-tag">🧠 What this really means:</span>
+            <p class="text-dim">He's emotionally attached. He may also be stalling, hoping something changes. But the auction is already set — if he weren't ready to lose it, he'd have paid the judgment.</p>
+            <div class="script-block">
+              "John, the auction is June 2nd. That's not me — that's the court. You can still stop it yourself by paying the judgment. But you haven't. So some part of you already knows this chapter is closing. The question is whether it closes on your terms or theirs."
+            </div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-header">I want more money</div>
+          <div class="objection-body">
+            <span class="objection-tag">🧠 What this really means:</span>
+            <p class="text-dim">He doesn't actually have the math in front of him. He's negotiating on feeling, not numbers. Show him Tab 3 — the auction comparison.</p>
+            <div class="script-block">
+              "More than what? Let's run the numbers together. If the auction gets $1.5M — which is generous — after the buyer's premium, court fees, and the $1.1M judgment, you're looking at maybe $300K if there are no senior liens. Maybe zero if there are. I'm offering you $250K guaranteed, right now. Plus $60K if you stay on 90 days. That's $310K in your hand. What number were you hoping for?"
+            </div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-header">I need to think about it</div>
+          <div class="objection-body">
+            <span class="objection-tag">🧠 What this really means:</span>
+            <p class="text-dim">Totally reasonable — but the timeline doesn't support it. You need to close before May 20 to file before June 2. Create urgency without pressure.</p>
+            <div class="script-block">
+              "Completely fair — I'd want to think too. But here's the reality: to close before the auction, we need to sign an LOI this week. I'm not pressuring you — I'm telling you the math of the calendar. If we get to May 15 without a signed deal, we're both out of options. Think it through, but think fast."
+            </div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-header">I have other offers</div>
+          <div class="objection-body">
+            <span class="objection-tag">🧠 What this really means:</span>
+            <p class="text-dim">Unlikely, but possible. Don't get defensive — call his bluff with confidence, not aggression.</p>
+            <div class="script-block">
+              "Great — you should have options. But let me ask: are they offering to pay the judgment directly and close before June 2? Because that's the only offer that actually solves your problem. Anyone talking about the auction as a backstop isn't really buying — they're watching. I'm the one actually writing a check."
+            </div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-header">I want to keep the bar</div>
+          <div class="objection-body">
+            <span class="objection-tag">🧠 What this really means:</span>
+            <p class="text-dim">He's grieving. This is emotional, not logical. Meet him there first — then reframe.</p>
+            <div class="script-block">
+              "I hear you. And I respect everything you built there. But if you wanted to keep it, you would have paid the judgment. You had time. You didn't. I'm not saying that to be harsh — I'm saying it because I think you already know what the answer is. The question is whether you exit with dignity and real money, or you let a court take it from you."
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GOLDEN FRAME -->
+    <div class="golden-frame">
+      <span class="label">🎯 The Golden Frame — Use This When It Feels Right</span>
+      <div class="quote">
+        <span>"I'm not buying your bar.</span><br>
+        I'm rescuing it from a public auction<br>
+        and giving you an exit <span>with dignity."</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB 2: THE STRUCTURE -->
+  <div id="tab-structure" class="tab-content">
+    <div class="section-title">The Structure — Letter of Intent</div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+
+    <div class="loi-doc">
+      <div class="loi-header">
+        <div class="loi-title">Letter of Intent</div>
+        <div class="loi-confidential">Confidential</div>
+      </div>
+
+      <div class="loi-meta">
+        <p><strong>Date:</strong> ___________________________</p>
+        <p><strong>From (Buyer):</strong> _________________________ / [Entity TBD]</p>
+        <p><strong>To (Seller):</strong> John Webb, individually and as principal of RP Palm Beach LLC and Von Esselborn Inc.</p>
+        <p><strong>Re:</strong> Proposed acquisition of Roxy's Pub / 309 & 313 N Clematis St, West Palm Beach, FL</p>
+      </div>
+
+      <p style="font-size:14px; color:#444; line-height:1.8;">
+        This Letter of Intent ("LOI") sets forth the general terms and conditions upon which Buyer proposes to acquire the business, real estate, and associated assets described herein from Seller. This LOI is intended to provide the basis for negotiation and does not constitute a binding agreement, except as expressly stated below.
+      </p>
+
+      <h3>Key Terms</h3>
+
+      <div class="term-row">
+        <div class="term-label">Purchase Price:</div>
+        <div class="term-value">$1,350,000 (One Million Three Hundred Fifty Thousand Dollars)</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Assets Included:</div>
+        <div class="term-value">All three entities — Von Esselborn Inc. (real property at 309 and 313 N Clematis St, WPB), RP Palm Beach LLC (bar operations), and the entity holding the 4COP liquor license — including all equipment, inventory, brand, goodwill, vendor contracts, existing bookings, and all lease rights.</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Judgment Payoff:</div>
+        <div class="term-value">At closing, Buyer will pay the civil judgment creditor (Rafael Perez-Valdivia, or any assignee thereof) directly from purchase proceeds, in an amount sufficient to satisfy the outstanding judgment (~$1,100,000), as a condition of and concurrent with closing.</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Seller Net:</div>
+        <div class="term-value">Approximately $250,000 to Seller after judgment payoff, prior to any standard prorations or closing adjustments.</div>
+      </div>
+
+      <h3>Additional Terms</h3>
+
+      <div class="term-row">
+        <div class="term-label">Consulting Agreement:</div>
+        <div class="term-value">Optional 90-day post-closing transition consulting agreement for Seller at $20,000/month ($60,000 total), contingent on Seller's active participation in staff retention, vendor introductions, and operational continuity.</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Due Diligence Period:</div>
+        <div class="term-value">14 days from LOI execution. Seller to provide full access to financial records, licenses, leases, contracts, and entity documents.</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Target Closing:</div>
+        <div class="term-value">On or before <strong>May 20, 2026</strong>, which is prior to the June 2, 2026 scheduled sheriff's auction date.</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Auction Suspension:</div>
+        <div class="term-value">Upon execution of a full Purchase and Sale Agreement, Seller agrees to cooperate with Buyer to promptly file with the court to suspend or cancel the June 2, 2026 levy/auction.</div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Earnest Money Deposit:</div>
+        <div class="term-value">$50,000, due within 3 business days of LOI execution, to be held in escrow by mutually agreed escrow agent. Deposit is refundable during due diligence period; non-refundable thereafter except in the event of Seller's material breach.</div>
+      </div>
+
+      <h3>Protective Provisions</h3>
+
+      <div class="term-row">
+        <div class="term-label">Exclusivity:</div>
+        <div class="term-value">For a period of <strong>21 days</strong> from the date of LOI execution, Seller agrees not to solicit, entertain, or enter into discussions with any other party regarding the sale of the Premises, Business, or any related entity. <em>(Binding.)</em></div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Confidentiality:</div>
+        <div class="term-value">This LOI, its terms, and all related discussions are strictly confidential. Neither party shall disclose the existence or terms of this LOI to any third party without prior written consent, except to legal counsel or as required by law. <em>(Binding.)</em></div>
+      </div>
+      <div class="term-row">
+        <div class="term-label">Non-Binding Nature:</div>
+        <div class="term-value">This LOI is non-binding and does not constitute a contract for the purchase or sale of the property or business, except for the Exclusivity and Confidentiality provisions above, which are binding upon execution.</div>
+      </div>
+
+      <div class="loi-note">
+        <strong>Note:</strong> This LOI is intentionally brief. A full Purchase and Sale Agreement, including representations and warranties, closing conditions, and entity-specific provisions, will be drafted by counsel within the due diligence period.
+      </div>
+
+      <div class="sig-block">
+        <div>
+          <div class="sig-name">BUYER</div>
+          <div style="height:48px;"></div>
+          <div class="sig-line">
+            Signature: _________________________<br>
+            Name: _____________________________<br>
+            Entity: ____________________________<br>
+            Date: ______________________________
+          </div>
+        </div>
+        <div>
+          <div class="sig-name">SELLER</div>
+          <div style="height:48px;"></div>
+          <div class="sig-line">
+            Signature: _________________________<br>
+            Name: John Webb<br>
+            Entity: RP Palm Beach LLC / Von Esselborn Inc.<br>
+            Date: ______________________________
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: THE MATH -->
+  <div id="tab-math" class="tab-content">
+    <div class="section-title">The Math — Auction vs. Private Deal</div>
+
+    <p style="color:var(--text-dim); font-family:Arial,sans-serif; font-size:14px; margin-bottom:24px;">
+      Show John Webb exactly what he walks away with in each scenario. Pull this up in the meeting. Let the numbers do the talking.
+    </p>
+
+    <div class="scenarios">
+
+      <!-- Scenario A: Bad -->
+      <div class="scenario-card bad">
+        <div class="scenario-header">
+          <div class="scenario-label">⚠ Scenario A</div>
+          <div class="scenario-name">Sheriff's Auction</div>
+          <div class="scenario-date">June 2, 2026 — Bid4Assets</div>
+        </div>
+        <div class="scenario-body">
+          <div class="math-row">
+            <div class="math-label">Auction proceeds (hypothetical)</div>
+            <div class="math-value neutral">$1,500,000</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">Less: Buyer's premium (1.5%)</div>
+            <div class="math-value minus">($22,500)</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">Less: Sheriff's fees + court costs</div>
+            <div class="math-value minus">($30,000)</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">Less: Judgment creditor (Perez-Valdivia)</div>
+            <div class="math-value minus">($1,100,000)</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">Less: Senior liens (mortgage, tax — est.)</div>
+            <div class="math-value minus">($TBD — may absorb remainder)</div>
+          </div>
+          <div class="math-total">
+            <div class="math-total-label">John Webb nets</div>
+            <div class="math-total-value">$0 – $347,500</div>
+          </div>
+        </div>
+        <div class="scenario-extras">
+          <div class="extra-item"><span class="icon">⚠</span> Public auction record permanently indexed online</div>
+          <div class="extra-item"><span class="icon">⚠</span> DABT may freeze 4COP license pending levy resolution</div>
+          <div class="extra-item"><span class="icon">⚠</span> Legal fees continue to accrue through June 2</div>
+          <div class="extra-item"><span class="icon">⚠</span> Buyer may default — re-auction required</div>
+          <div class="extra-item"><span class="icon">⚠</span> Timeline: uncertain. Outcome: uncertain.</div>
+        </div>
+      </div>
+
+      <!-- Scenario B: Good -->
+      <div class="scenario-card good">
+        <div class="scenario-header">
+          <div class="scenario-label">✅ Scenario B</div>
+          <div class="scenario-name">Private Deal with JC</div>
+          <div class="scenario-date">Target close: May 15, 2026</div>
+        </div>
+        <div class="scenario-body">
+          <div class="math-row">
+            <div class="math-label">Purchase price</div>
+            <div class="math-value neutral">$1,350,000</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">Less: Judgment payoff (direct to creditor)</div>
+            <div class="math-value minus">($1,100,000)</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">John Webb nets — guaranteed</div>
+            <div class="math-value plus">$250,000</div>
+          </div>
+          <div class="math-row">
+            <div class="math-label">Optional: 90-day consulting fee</div>
+            <div class="math-value plus">+$60,000</div>
+          </div>
+          <div class="math-total">
+            <div class="math-total-label">Total John walks away with</div>
+            <div class="math-total-value">Up to $310,000</div>
+          </div>
+        </div>
+        <div class="scenario-extras">
+          <div class="extra-item"><span class="icon">✅</span> No public auction record</div>
+          <div class="extra-item"><span class="icon">✅</span> Legal exposure ends at close</div>
+          <div class="extra-item"><span class="icon">✅</span> He controls the narrative — "sold to a friend"</div>
+          <div class="extra-item"><span class="icon">✅</span> Auction cancelled 2+ weeks before June 2</div>
+          <div class="extra-item"><span class="icon">✅</span> $250K guaranteed. Signed. Done.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Side by side comparison -->
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-title">Head-to-Head Comparison</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:13px;">
+          <thead>
+            <tr>
+              <th style="text-align:left; padding:10px 12px; color:var(--gold); border-bottom:1px solid var(--border); font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">Factor</th>
+              <th style="text-align:center; padding:10px 12px; color:var(--red); border-bottom:1px solid var(--border); font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">Sheriff's Auction</th>
+              <th style="text-align:center; padding:10px 12px; color:var(--gold); border-bottom:1px solid var(--border); font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">Private Deal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:10px 12px; color:var(--text-dim);">Minimum Webb receives</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--red); font-weight:700;">$0</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--green); font-weight:700;">$250,000</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02);">
+              <td style="padding:10px 12px; color:var(--text-dim);">Maximum Webb receives</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--text);">$347,500 (best case)</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--gold); font-weight:700;">$310,000 (guaranteed path)</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:10px 12px; color:var(--text-dim);">4COP license transfer</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--red);">Not guaranteed — DABT discretion</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--green);">Yes — negotiated in PSA</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02);">
+              <td style="padding:10px 12px; color:var(--text-dim);">Public record</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--red);">Permanent, indexed online</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--green);">Private transaction</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:10px 12px; color:var(--text-dim);">Legal exposure</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--red);">Continues through close</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--green);">Ends at close</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(255,255,255,0.02);">
+              <td style="padding:10px 12px; color:var(--text-dim);">Certainty of close</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--red);">Low — buyer may default</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--green);">High — cash buyer, known party</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:10px 12px; color:var(--text-dim);">Close date</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--text);">June 2 (or later re-auction)</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--gold);">May 15, 2026</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px; color:var(--text-dim);">Webb's narrative control</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--red);">None</td>
+              <td style="text-align:center; padding:10px 12px; color:var(--green);">"Sold to a friend on my terms"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BOTTOM LINE -->
+    <div class="bottom-line">
+      <span class="bl-label">⚖ The Bottom Line</span>
+      <div class="bl-text">
+        The auction gives John <span class="danger">$0–$347K</span> with uncertainty,<br>
+        legal exposure, and a <span class="danger">permanent public record</span>.<br><br>
+        The private deal gives him <span class="highlight">$250–$310K guaranteed</span>,<br>
+        in private, with dignity, <span class="highlight">two weeks before the gavel falls</span>.<br><br>
+        <strong style="color:var(--gold);">The math is clear.</strong>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
